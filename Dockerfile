@@ -1,4 +1,5 @@
-# Stage 1: Build
+
+# Stage 1: Build the application
 FROM maven:3.9.6-eclipse-temurin-17 AS builder
 
 WORKDIR /app
@@ -6,14 +7,13 @@ WORKDIR /app
 COPY pom.xml .
 COPY src ./src
 
-RUN mvn clean package -DskipTests
+RUN mvn clean package
 
-# Stage 2: Runtime
+# Stage 2: Run the application
 FROM eclipse-temurin:17-jre
 
 WORKDIR /app
 
 COPY --from=builder /app/target/*.jar app.jar
 
-# Keep the container alive
-CMD ["sh", "-c", "while true; do sleep 3600; done"]
+ENTRYPOINT ["java", "-jar", "app.jar"]
