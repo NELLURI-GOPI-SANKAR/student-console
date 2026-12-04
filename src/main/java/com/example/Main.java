@@ -36,7 +36,10 @@ public class Main {
         }
 
         System.out.println("\n===== Student Details =====");
-
+        
+        for (Student student : students) {
+            System.out.println(student);
+        }
 
         sc.close();
     }
